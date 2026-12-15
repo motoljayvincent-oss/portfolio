@@ -679,6 +679,7 @@
   /* Centered Portrait Card */
   .hero-portrait-wrap {
     position: relative;
+    z-index: 4;
     display: grid;
     place-items: center;
     margin-block-start: clamp(-15rem, -18vw, -6.5rem);
@@ -706,7 +707,7 @@
     transform-style: preserve-3d;
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 
-    & img {
+    & .hero-portrait-base {
       inline-size: 100%;
       block-size: auto;
       object-fit: contain;
@@ -714,15 +715,45 @@
       mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
       -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
     }
+
+    & .hero-portrait-reveal {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: contain;
+      transform: translateY(7%) scale(0.95);
+      z-index: 2;
+      pointer-events: none;
+      mask-image: radial-gradient(
+        circle var(--r, 0px) at var(--x, 50%) var(--y, 50%),
+        #000 0%,
+        #000 52%,
+        transparent 100%
+      );
+      -webkit-mask-image: radial-gradient(
+        circle var(--r, 0px) at var(--x, 50%) var(--y, 50%),
+        #000 0%,
+        #000 52%,
+        transparent 100%
+      );
+      transition: mask-size 0.15s ease;
+    }
   }
 
   /* Editorial Overlay Callouts */
   .hero-overlay-grid {
     position: relative;
-    z-index: 3;
+    z-index: 5;
     display: grid;
     gap: 1.75rem;
     align-items: end;
+    pointer-events: none;
+
+    & a,
+    & button {
+      pointer-events: auto;
+    }
   }
 
   @media (min-width: 58rem) {

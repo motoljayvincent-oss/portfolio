@@ -92,12 +92,23 @@
         <div class="hero-portrait-wrap">
           <div class="hero-portrait-aura" aria-hidden="true"></div>
           <figure class="hero-portrait-card" id="hero-tilt-card">
+            <!-- Normal portrait (bottom layer) -->
             <img
               src="assets/jay-portrait.png"
               alt="Portrait of Jay Vincent G. Motol smiling while holding his fluffy white dog"
+              class="hero-portrait-base"
               width="995"
               height="1024"
               fetchpriority="high"
+            >
+            <!-- Spider-Man reveal layer (top layer, revealed by cursor spotlight) -->
+            <img
+              src="assets/jay-spiderman.jpg"
+              alt=""
+              aria-hidden="true"
+              class="hero-portrait-reveal"
+              width="995"
+              height="1024"
             >
           </figure>
         </div>

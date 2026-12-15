@@ -73,6 +73,28 @@
       });
     }
 
+    // Soft-edged circular cursor spotlight reveal on portrait
+    if (tiltCard) {
+      var updateSpotlight = function (clientX, clientY) {
+        var r = tiltCard.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        tiltCard.style.setProperty("--x", (clientX - r.left).toFixed(1) + "px");
+        tiltCard.style.setProperty("--y", (clientY - r.top).toFixed(1) + "px");
+        tiltCard.style.setProperty("--r", "125px");
+      };
+      var hideSpotlight = function () {
+        tiltCard.style.setProperty("--r", "0px");
+      };
+      tiltCard.addEventListener("mousemove", function (e) { updateSpotlight(e.clientX, e.clientY); }, { passive: true });
+      tiltCard.addEventListener("pointermove", function (e) { updateSpotlight(e.clientX, e.clientY); }, { passive: true });
+      tiltCard.addEventListener("touchmove", function (e) {
+        if (e.touches && e.touches[0]) updateSpotlight(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      tiltCard.addEventListener("mouseleave", hideSpotlight);
+      tiltCard.addEventListener("pointerleave", hideSpotlight);
+      tiltCard.addEventListener("touchend", hideSpotlight);
+    }
+
     // Click-to-reveal hero animation (PORTFOLIO, name, and stats)
     function runHeroCounters() {
       document.querySelectorAll("[data-count-target]").forEach(function (el) {
